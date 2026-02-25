@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RecycleApp.Pages.HelpPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F2F4F8">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto, Auto, *, Auto, Auto">
+
+            <!-- Header -->
+            <Border Grid.Row="0"
+                    x:Name="HeaderBackground"
+                    BackgroundColor="#00C853"
+                    Padding="25,40,25,20">
+                <VerticalStackLayout VerticalOptions="Center" Spacing="4">
+                    <Label Text="Jak to działa" FontSize="Large" FontAttributes="Bold" TextColor="White"/>
+                    <Label Text="Poznaj system kaucji za opakowania" FontSize="Small" TextColor="White" Opacity="0.8"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Dots -->
+            <IndicatorView Grid.Row="1"
+                           x:Name="indicator"
+                           Margin="0,15,0,5"
+                           HorizontalOptions="Center"
+                           IndicatorColor="#CCCCCC"
+                           SelectedIndicatorColor="#00C853"
+                           IndicatorSize="10"/>
+
+            <!-- Carousel -->
+            <CarouselView Grid.Row="2"
+                          x:Name="HelpCarousel"
+                          IndicatorView="indicator"
+                          HeightRequest="380">
+                <CarouselView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout BackgroundColor="#F2F4F8" Padding="25" Spacing="15">
+
+                            <Border HorizontalOptions="Center"
+                                    WidthRequest="90" HeightRequest="90"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 22"
+                                    BackgroundColor="{Binding IconBackgroundColor}">
+                                <Label Text="{Binding Icon}"
+                                       FontSize="42"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+
+                            <Label Text="{Binding StepNumber}"
+                                   HorizontalOptions="Center"
+                                   TextColor="#888888"
+                                   FontSize="Small"/>
+
+                            <Label Text="{Binding Title}"
+                                   HorizontalOptions="Center"
+                                   TextColor="#333333"
+                                   FontSize="Large"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center"/>
+
+                            <Label Text="{Binding Description}"
+                                   TextColor="#555555"
+                                   FontSize="Medium"
+                                   HorizontalTextAlignment="Center"
+                                   LineHeight="1.4"/>
+
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CarouselView.ItemTemplate>
+            </CarouselView>
+
+            <!-- Warto wiedzieć -->
+            <Border Grid.Row="3"
+                    Padding="15" Margin="15,10,15,0"
+                    BackgroundColor="White" StrokeShape="RoundRectangle 10"
+                    StrokeThickness="0">
+                <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
+                    <Label Grid.Column="0" Text="✅" FontSize="Medium" VerticalOptions="Center"/>
+                    <Label Grid.Column="1" Text="Warto wiedzieć" FontAttributes="Bold"
+                           FontSize="Medium" VerticalOptions="Center"/>
+                </Grid>
+            </Border>
+
+            <!-- Wpływ na środowisko -->
+            <Border Grid.Row="4"
+                    Padding="15" Margin="15,10,15,15"
+                    BackgroundColor="#E8F5F2" StrokeShape="RoundRectangle 10"
+                    StrokeThickness="0">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="♻️ Wpływ na środowisko" FontAttributes="Bold" FontSize="Medium"/>
+                    <Grid ColumnDefinitions="*, *, *" ColumnSpacing="10">
+                        <Border Grid.Column="0" BackgroundColor="White" Padding="10"
+                                StrokeShape="RoundRectangle 10" StrokeThickness="0">
+                            <VerticalStackLayout HorizontalOptions="Center">
+                                <Label Text="95%" TextColor="#00C853" FontAttributes="Bold"
+                                       HorizontalTextAlignment="Center" FontSize="Medium"/>
+                                <Label Text="Zwrotów" FontSize="Micro" HorizontalTextAlignment="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="1" BackgroundColor="White" Padding="10"
+                                StrokeShape="RoundRectangle 10" StrokeThickness="0">
+                            <VerticalStackLayout HorizontalOptions="Center">
+                                <Label Text="1.2M" TextColor="#1565C0" FontAttributes="Bold"
+                                       HorizontalTextAlignment="Center" FontSize="Medium"/>
+                                <Label Text="Butelek/dzień" FontSize="Micro" HorizontalTextAlignment="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="2" BackgroundColor="White" Padding="10"
+                                StrokeShape="RoundRectangle 10" StrokeThickness="0">
+                            <VerticalStackLayout HorizontalOptions="Center">
+                                <Label Text="-40%" TextColor="#6A1B9A" FontAttributes="Bold"
+                                       HorizontalTextAlignment="Center" FontSize="Medium"/>
+                                <Label Text="CO₂ oszcz." FontSize="Micro" HorizontalTextAlignment="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+        </Grid>
+    </ScrollView>
+</ContentPage>

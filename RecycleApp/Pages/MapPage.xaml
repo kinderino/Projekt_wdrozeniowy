@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="clr-namespace:Microsoft.Maui.Controls.Maps;assembly=Microsoft.Maui.Controls.Maps"
+             x:Class="RecycleApp.Pages.MapPage"
+             Title="Map"
+             Shell.NavBarIsVisible="false">
+
+    <!-- 
+     <Grid>
+
+           <WebView Source="https://www.google.com/maps/d/u/0/embed?mid=1bLmAXMJcH5Cj7pdiVG4f5bIuemgcGq0&amp;ehbc=2E312F&amp;noprof=1&amp;ll=53.141665810574175%2C19.64174168912937&amp;z=8" 
+                 HorizontalOptions="Fill" 
+                 VerticalOptions="Fill" />
+
+    </Grid>  -->
+    <!--   Stolen map from butelkomaty.pl (very bad only show map no other function -->
+
+    <maps:Map x:Name="map" IsShowingUser="true">
+        <maps:Map.ItemTemplate >
+            <DataTemplate x:DataType="maps:Pin">
+                <maps:Pin Location="{Binding Location}"
+                          Address="{Binding Address}"
+                          Label="{Binding Label}"
+                          Type="{Binding Type}"/>
+            </DataTemplate>
+        </maps:Map.ItemTemplate> 
+             
+    </maps:Map>  
+</ContentPage>

@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RecycleApp.Pages.CuponPage"
+             xmlns:local="clr-namespace:RecycleApp.Pages"
+             Title="CuponPage"
+             Shell.NavBarIsVisible="false"
+             BackgroundColor="#F5F6F8"
+             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls">
+
+    <Grid RowDefinitions="Auto, Auto, *">
+
+        <!-- Header with embedded stats -->
+        <VerticalStackLayout Grid.Row="0" BackgroundColor="#00C853" Padding="25,40,25,20" Spacing="16">
+
+            <Label Text="Moje kupony" TextColor="White" FontSize="Large" FontAttributes="Bold"/>
+            <Label Text="Zarządzaj kuponami rabatowymi" TextColor="White" FontSize="Small" Opacity="0.9" Margin="0,-10,0,0"/>
+
+            <!-- Top two cards -->
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                <Border Grid.Column="0" BackgroundColor="#33FFFFFF" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 14" Padding="14,12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Łączna liczba kuponów" TextColor="White" FontSize="Micro" Opacity="0.85"/>
+                        <Label Text="{Binding TotalCount}" TextColor="White" FontSize="Large" FontAttributes="Bold"/>
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" BackgroundColor="#33FFFFFF" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 14" Padding="14,12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Wartość aktywnych" TextColor="White" FontSize="Micro" Opacity="0.85"/>
+                        <Label Text="{Binding UsableTotal, StringFormat='{0:F2} PLN'}" TextColor="White" FontSize="Large" FontAttributes="Bold"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Bottom three mini stats -->
+            <Grid ColumnDefinitions="*, *, *" ColumnSpacing="10">
+                <Border Grid.Column="0" BackgroundColor="#33FFFFFF" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 14" Padding="10,10">
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="2">
+                        <Label Text="{Binding ActiveCount}" TextColor="White" FontSize="Medium" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        <Label Text="Aktywne" TextColor="White" FontSize="Micro" Opacity="0.85" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" BackgroundColor="#33FFFFFF" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 14" Padding="10,10">
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="2">
+                        <Label Text="{Binding NearExpiryCount}" TextColor="White" FontSize="Medium" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        <Label Text="Wygasają" TextColor="White" FontSize="Micro" Opacity="0.85" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="2" BackgroundColor="#33FFFFFF" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 14" Padding="10,10">
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="2">
+                        <Label Text="{Binding ExpiredCount}" TextColor="White" FontSize="Medium" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        <Label Text="Wygasłe" TextColor="White" FontSize="Micro" Opacity="0.85" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+        </VerticalStackLayout>
+
+        <!-- Tab Buttons -->
+        <Grid Grid.Row="1" ColumnDefinitions="*, *, *" BackgroundColor="White" Padding="10,8">
+            <Button x:Name="BtnActive" Grid.Column="0" Text="Aktywne" Clicked="ShowActive"
+                    BackgroundColor="#00C853" TextColor="White" CornerRadius="10" FontSize="Small" Margin="3,0"/>
+            <Button x:Name="BtnNearExpiry" Grid.Column="1" Text="Wygasające" Clicked="ShowNearExpiry"
+                    BackgroundColor="#E0E0E0" TextColor="#555555" CornerRadius="10" FontSize="Small" Margin="3,0"/>
+            <Button x:Name="BtnExpired" Grid.Column="2" Text="Wygasłe" Clicked="ShowExpired"
+                    BackgroundColor="#E0E0E0" TextColor="#555555" CornerRadius="10" FontSize="Small" Margin="3,0"/>
+        </Grid>
+
+        <!-- Active Coupons -->
+        <CollectionView Grid.Row="2" x:Name="ActiveList" SelectionMode="None" IsVisible="True" Margin="15">
+            <CollectionView.EmptyView>
+                <Label Text="Brak aktywnych kuponów" HorizontalOptions="Center"
+                       TextColor="#AAAAAA" FontSize="Medium" Margin="0,40,0,0"/>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:Coupon">
+                    <Border Margin="0,0,0,15" Padding="20" StrokeThickness="0"
+                            BackgroundColor="#00C853" StrokeShape="RoundRectangle 15">
+                        <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding StoreName}" TextColor="White" FontSize="Small" Opacity="0.8"/>
+                                <Label Text="{Binding Value, StringFormat='{0} PLN ZNIŻKI'}" TextColor="White" FontSize="Medium" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="X" TextColor="White" BackgroundColor="#33FFFFFF"
+                                    HeightRequest="35" WidthRequest="35" CornerRadius="17"
+                                    Clicked="OnDeleteCouponClicked" CommandParameter="{Binding .}"/>
+                            <Border Grid.Row="1" Grid.ColumnSpan="2" Margin="0,15" Padding="10"
+                                    BackgroundColor="White" StrokeShape="RoundRectangle 10">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnBarcodeTapped"/>
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout>
+                                    <zxing:BarcodeGeneratorView Value="{Binding Code}" Format="Code128"
+                                        HeightRequest="60" HorizontalOptions="Fill"/>
+                                    <Label Text="{Binding Code}" HorizontalOptions="Center" FontSize="Micro" TextColor="Black"/>
+                                </VerticalStackLayout>
+                            </Border>
+                            <Label Grid.Row="2" Text="{Binding ExpiryDate, StringFormat='🕒 Wygasa: {0:yyyy-MM-dd}'}"
+                                   TextColor="White" FontSize="Micro" VerticalOptions="End"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Near Expiry Coupons -->
+        <CollectionView Grid.Row="2" x:Name="NearExpiryList" SelectionMode="None" IsVisible="False" Margin="15">
+            <CollectionView.EmptyView>
+                <Label Text="Brak wygasających kuponów" HorizontalOptions="Center"
+                       TextColor="#AAAAAA" FontSize="Medium" Margin="0,40,0,0"/>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:Coupon">
+                    <Border Margin="0,0,0,15" Padding="20" StrokeThickness="0"
+                            BackgroundColor="#FF9800" StrokeShape="RoundRectangle 15">
+                        <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding StoreName}" TextColor="White" FontSize="Small" Opacity="0.8"/>
+                                <Label Text="{Binding Value, StringFormat='{0} PLN ZNIŻKI'}" TextColor="White" FontSize="Medium" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="X" TextColor="White" BackgroundColor="#33FFFFFF"
+                                    HeightRequest="35" WidthRequest="35" CornerRadius="17"
+                                    Clicked="OnDeleteCouponClicked" CommandParameter="{Binding .}"/>
+                            <Border Grid.Row="1" Grid.ColumnSpan="2" Margin="0,15" Padding="10"
+                                    BackgroundColor="White" StrokeShape="RoundRectangle 10">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnBarcodeTapped"/>
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout>
+                                    <zxing:BarcodeGeneratorView Value="{Binding Code}" Format="Code128"
+                                        HeightRequest="60" HorizontalOptions="Fill"/>
+                                    <Label Text="{Binding Code}" HorizontalOptions="Center" FontSize="Micro" TextColor="Black"/>
+                                </VerticalStackLayout>
+                            </Border>
+                            <Label Grid.Row="2" Text="{Binding ExpiryDate, StringFormat='⚠️ Wygasa: {0:yyyy-MM-dd}'}"
+                                   TextColor="White" FontSize="Micro" VerticalOptions="End"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Expired Coupons -->
+        <CollectionView Grid.Row="2" x:Name="ExpiredList" SelectionMode="None" IsVisible="False" Margin="15">
+            <CollectionView.EmptyView>
+                <Label Text="Brak wygasłych kuponów" HorizontalOptions="Center"
+                       TextColor="#AAAAAA" FontSize="Medium" Margin="0,40,0,0"/>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:Coupon">
+                    <Border Margin="0,0,0,15" Padding="20" StrokeThickness="0"
+                            BackgroundColor="#9E9E9E" StrokeShape="RoundRectangle 15">
+                        <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding StoreName}" TextColor="White" FontSize="Small" Opacity="0.8"/>
+                                <Label Text="{Binding Value, StringFormat='{0} PLN ZNIŻKI'}" TextColor="White" FontSize="Medium" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="X" TextColor="White" BackgroundColor="#33FFFFFF"
+                                    HeightRequest="35" WidthRequest="35" CornerRadius="17"
+                                    Clicked="OnDeleteCouponClicked" CommandParameter="{Binding .}"/>
+                            <Border Grid.Row="1" Grid.ColumnSpan="2" Margin="0,15" Padding="10"
+                                    BackgroundColor="White" StrokeShape="RoundRectangle 10">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnBarcodeTapped"/>
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout>
+                                    <zxing:BarcodeGeneratorView Value="{Binding Code}" Format="Code128"
+                                        HeightRequest="60" HorizontalOptions="Fill"/>
+                                    <Label Text="{Binding Code}" HorizontalOptions="Center" FontSize="Micro" TextColor="Black"/>
+                                </VerticalStackLayout>
+                            </Border>
+                            <Label Grid.Row="2" Text="{Binding ExpiryDate, StringFormat='❌ Wygasło: {0:yyyy-MM-dd}'}"
+                                   TextColor="White" FontSize="Micro" VerticalOptions="End"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

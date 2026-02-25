@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RecycleApp.Pages.ScanPage"
+             Shell.NavBarIsVisible="false"
+             BackgroundColor="#F5F6F8"
+             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls">
+    <Grid RowDefinitions="Auto, *, Auto">
+
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" BackgroundColor="#00C853" 
+                     Padding="10"
+                     HeightRequest="100">
+            <Label Text="Skaner QR" TextColor="White" FontSize="Medium" FontAttributes="Bold"/>
+            <Label Text="Skanuj kody QR z butelek i zdobywaj kupony" TextColor="White" FontSize="Small" Opacity="0.9"/>
+        </VerticalStackLayout>
+        <!-- Camera Area -->
+        <Grid Grid.Row="1" BackgroundColor="Black">
+            <zxing:CameraBarcodeReaderView
+                x:Name="barcodeReaderView"
+                IsDetecting="True"
+                IsTorchOn="False"
+                BarcodesDetected="barcodeReaderView_BarcodesDetected"/>
+
+            <!-- Scanner frame overlay -->
+            <Grid x:Name="ScannerFrame"
+                  WidthRequest="260"
+                  HeightRequest="260"
+                  VerticalOptions="Center"
+                  HorizontalOptions="Center">
+                <BoxView x:Name="LaserLine"
+                         HeightRequest="2"
+                         BackgroundColor="#00C853"
+                         VerticalOptions="Start"
+                         HorizontalOptions="Fill"
+                         Opacity="0.8"
+                         Shadow="{Shadow Brush=#00C853, Offset='0,0', Radius=10}"/>
+                <Path Data="M 0,40 L 0,0 L 40,0" Stroke="#00C853" StrokeThickness="4" HorizontalOptions="Start" VerticalOptions="Start"/>
+                <Path Data="M 0,0 L 40,0 L 40,40" Stroke="#00C853" StrokeThickness="4" HorizontalOptions="End" VerticalOptions="Start"/>
+                <Path Data="M 0,0 L 0,40 L 40,40" Stroke="#00C853" StrokeThickness="4" HorizontalOptions="Start" VerticalOptions="End"/>
+                <Path Data="M 0,40 L 40,40 L 40,0" Stroke="#00C853" StrokeThickness="4" HorizontalOptions="End" VerticalOptions="End"/>
+            </Grid>
+        </Grid>
+
+        <!-- Bottom Card -->
+        <Border Grid.Row="2"
+                StrokeShape="RoundRectangle 20,20,0,0"
+                StrokeThickness="0"
+                BackgroundColor="White"
+                Padding="20">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="📷  Jak skanować" FontSize="Medium" FontAttributes="Bold" TextColor="#1A1A2E"/>
+                <Label Text="1.  Ustaw kod QR w ramce" TextColor="#444444" FontSize="Small"/>
+                <Label Text="2.  Poczekaj na automatyczne wykrycie" TextColor="#444444" FontSize="Small"/>
+                <Label Text="3.  Podaj nazwe sklepu, kwote i date wygasniecia" TextColor="#444444" FontSize="Small"/>
+                <Label Text="4.  Zapisz swój kupon!" TextColor="#444444" FontSize="Small"/>
+            </VerticalStackLayout>
+        </Border>
+
+    </Grid>
+</ContentPage>

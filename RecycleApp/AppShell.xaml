@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="RecycleApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:RecycleApp"
+    xmlns:pages="clr-namespace:RecycleApp.Pages"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.TabBarBackgroundColor="White"
+    Shell.TabBarForegroundColor="#00C853"
+    Shell.TabBarUnselectedColor="#9E9E9E"
+    Shell.TabBarTitleColor="#00C853"
+    Title="RecycleApp">
+    <TabBar>
+        <ShellContent Title="Mapa" Icon="map.png"
+                      ContentTemplate="{DataTemplate pages:MapPage}"
+                      Route="MapPage"/>
+        <ShellContent Title="Skanuj" Icon="scan.png"
+                      ContentTemplate="{DataTemplate pages:ScanPage}"
+                      Route="ScanPage"/>
+        <ShellContent Title="Kupony" Icon="coupon.png"
+                      ContentTemplate="{DataTemplate pages:CuponPage}"
+                      Route="CuponPage"/>
+        <ShellContent Title="Dane" Icon="leaf.png"
+                      ContentTemplate="{DataTemplate pages:DataPage}"
+                      Route="DataPage"/>
+        <ShellContent Title="Pomoc" Icon="book.png"
+                      ContentTemplate="{DataTemplate pages:HelpPage}"
+                      Route="HelpPage"/>
+    </TabBar>
+</Shell>
