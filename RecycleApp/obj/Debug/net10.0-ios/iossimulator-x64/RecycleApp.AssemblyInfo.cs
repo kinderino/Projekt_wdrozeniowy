@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RecycleApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+df2007fa79f93b7c576a90555a6dc894c52c9eda")]
 [assembly: System.Reflection.AssemblyProductAttribute("RecycleApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RecycleApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

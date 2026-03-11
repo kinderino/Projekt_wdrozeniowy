@@ -5,21 +5,41 @@ using System.Threading.Tasks;
 
 namespace RecycleApp.Pages;
 
+/// <summary>
+/// Displays an interactive map showing nearby Butelkomat machine locations as pins.
+/// Centers the map on the user's current GPS location on load.
+/// </summary>
 public partial class MapPage : ContentPage
 {
+    /// <summary>
+    /// Collection of map pins representing Butelkomat locations.
+    /// Bound to the map's ItemsSource and cleared on disappear to prevent duplication.
+    /// </summary>
+    public ObservableCollection<Pin> Pins { get; set; } = new ObservableCollection<Pin>();
 
-	public ObservableCollection<Pin> Pins { get; set; } = new ObservableCollection<Pin>();
-	public MapPage()
-	{
-		InitializeComponent();
-	}
+    /// <summary>
+    /// Initializes the page.
+    /// </summary>
+    public MapPage()
+    {
+        InitializeComponent();
+    }
+
+    /// <summary>
+    /// Requests the user's current GPS location and centers the map on it with a 5km radius.
+    /// Then adds all known Butelkomat pins to the map.
+    /// </summary>
+    /// <remarks>
+    /// Uses GeolocationAccuracy.High with a 20 second timeout.
+    /// Pins are added here rather than in the constructor so the map
+    /// is fully initialized before ItemsSource is populated.
+    /// </remarks>
     protected override async void OnAppearing()
     {
-
         base.OnAppearing();
+
         var geoLocationRequest = new GeolocationRequest(GeolocationAccuracy.High, TimeSpan.FromSeconds(20));
         var location = await Geolocation.GetLocationAsync(geoLocationRequest);
-
         map.MoveToRegion(MapSpan.FromCenterAndRadius(location, Distance.FromKilometers(5)));
 
         Pins.Add(new Pin
@@ -46,9 +66,14 @@ public partial class MapPage : ContentPage
 
         map.ItemsSource = Pins;
     }
+
+    /// <summary>
+    /// Clears all pins when leaving the page to prevent them
+    /// doubling up on the next OnAppearing call.
+    /// </summary>
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
-        Pins.Clear(); // prevents pins doubling up each OnAppearing call
+        Pins.Clear();
     }
 }

@@ -1,0 +1,7 @@
+<api type="release" assembly-name="Microsoft.Maui.Maps" mvid="86d63b59898f4b2dbc690190d8902adc">
+  <module assembly-name="Microsoft.Maui.Maps" mvid="86d63b59898f4b2dbc690190d8902adc" mvid-bytes="WTvWho+JLUu8aQGQ2JAq3A==">
+    <types-scratch>
+      <entry key="crc64a5df8ade113ad624/MapCallbackHandler" java-name="crc64a5df8ade113ad624/MapCallbackHandler" managed-type-name="Microsoft.Maui.Maps.Handlers.MapCallbackHandler" token="33554455" />
+    </types-scratch>
+  </module>
+</api>

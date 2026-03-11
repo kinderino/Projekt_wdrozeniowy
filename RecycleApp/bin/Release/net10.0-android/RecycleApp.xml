@@ -1,0 +1,444 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>RecycleApp</name>
+    </assembly>
+    <members>
+        <member name="T:RecycleApp.AppShell">
+            <summary>
+            The root Shell of the app. Defines the bottom tab bar and sets
+            the default tab on startup.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.AppShell.#ctor">
+            <summary>
+            Initializes the shell and sets ScanPage as the active tab on startup.
+            CurrentItem is assigned directly here rather than via GoToAsync to avoid
+            a crash caused by navigating before the shell is fully initialized.
+            </summary>
+        </member>
+        <member name="T:RecycleApp.Pages.CuponPage">
+            <summary>
+            Displays and manages the user's saved discount coupons.
+            Coupons are categorized into Active, Near Expiry (within 7 days), and Expired.
+            </summary>
+        </member>
+        <member name="P:RecycleApp.Pages.CuponPage.ActiveCoupons">
+            <summary>Active coupons with more than 7 days until expiry.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.CuponPage.NearExpiryCoupons">
+            <summary>Coupons expiring within 7 days.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.CuponPage.ExpiredCoupons">
+            <summary>Coupons that have already expired.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.CuponPage.ActiveCount">
+            <summary>Number of active coupons.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.CuponPage.NearExpiryCount">
+            <summary>Number of near-expiry coupons.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.CuponPage.ExpiredCount">
+            <summary>Number of expired coupons.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.CuponPage.TotalCount">
+            <summary>Total number of coupons across all categories.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.CuponPage.UsableTotal">
+            <summary>
+            Combined monetary value of all active and near-expiry coupons in PLN.
+            Expired coupons are excluded as they cannot be redeemed.
+            </summary>
+        </member>
+        <member name="P:RecycleApp.Pages.CuponPage.BottlesReturned">
+            <summary>
+            Estimated total bottles returned including those represented by usable coupon value.
+            Combines stored bottle count with bottles implied by coupon values (0.50 PLN per bottle).
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.CuponPage.#ctor">
+            <summary>
+            Initializes the page, sets up binding context and links
+            CollectionView controls to their respective ObservableCollections.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.CuponPage.OnAppearing">
+            <summary>
+            Reloads coupons from Preferences every time the page becomes visible,
+            ensuring data is always current after scanning or editing.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.CuponPage.LoadCoupons">
+            <summary>
+            Loads all coupons from Preferences, deserializes them from JSON,
+            and distributes them into the three ObservableCollections based on expiry date.
+            Most recent coupons are inserted at index 0 so they appear at the top.
+            On JSON parse failure, clears the corrupted Preferences key and logs the error.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.CuponPage.NotifyStatsChanged">
+            <summary>
+            Fires PropertyChanged for all stat-related properties to refresh
+            the header cards and tab counts after any data change.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.CuponPage.OnBarcodeTapped(System.Object,System.EventArgs)">
+            <summary>
+            Opens a full-screen modal page displaying an enlarged barcode for easy scanning at checkout.
+            The modal shows the store name, a large Code128 barcode, the code value, and a close button.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.CuponPage.OnDeleteCouponClicked(System.Object,System.EventArgs)">
+            <summary>
+            Prompts the user to confirm deletion, then removes the coupon from
+            the appropriate ObservableCollection and updates Preferences.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.CuponPage.ShowActive(System.Object,System.EventArgs)">
+            <summary>
+            Shows the Active coupons list and updates tab button colors.
+            Active tab is highlighted green, others reset to grey.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.CuponPage.ShowNearExpiry(System.Object,System.EventArgs)">
+            <summary>
+            Shows the Near Expiry coupons list and updates tab button colors.
+            Near Expiry tab is highlighted orange to signal urgency.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.CuponPage.ShowExpired(System.Object,System.EventArgs)">
+            <summary>
+            Shows the Expired coupons list and updates tab button colors.
+            Expired tab is highlighted grey to indicate inactive state.
+            </summary>
+        </member>
+        <member name="T:RecycleApp.Pages.DataPage">
+            <summary>
+            Displays the user's recycling statistics, environmental impact,
+            monthly progress, and achievement badges.
+            </summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.TotalBottles">
+            <summary>Total number of bottles returned across all time.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.TotalCoupons">
+            <summary>Total number of coupons saved across all time.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.MonthlyAverage">
+            <summary>Average number of bottles returned per month.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.CurrentMonthBottles">
+            <summary>Number of bottles returned in the current calendar month.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.MonthlyGoal">
+            <summary>Monthly bottle return goal. Defaults to 100.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.MonthlyProgress">
+            <summary>
+            Progress toward the monthly goal as a value between 0.0 and 1.0.
+            Capped at 1.0 when the goal is exceeded.
+            </summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.RemainingBottles">
+            <summary>
+            Number of bottles still needed to reach the monthly goal.
+            Returns 0 if the goal has already been met.
+            </summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.CO2Saved">
+            <summary>Estimated CO2 saved in kg. Calculated at 0.1 kg per bottle.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.WaterSaved">
+            <summary>Estimated water saved in litres. Calculated at 3 L per bottle.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.PlasticSaved">
+            <summary>Estimated plastic saved in kg. Calculated at 0.025 kg per bottle.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.Month1Bottles">
+            <summary>Bottle count for the current month (Month1 = most recent).</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.Month1Progress">
+            <summary>Relative progress bar value for Month1 scaled to the highest month.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.Month1Label">
+            <summary>Polish abbreviated month name for Month1 (e.g. "mar").</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.Month2Bottles">
+            <summary>Bottle count for 1 month ago.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.Month2Progress">
+            <summary>Relative progress bar value for Month2 scaled to the highest month.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.Month2Label">
+            <summary>Polish abbreviated month name for Month2.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.Month3Bottles">
+            <summary>Bottle count for 2 months ago.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.Month3Progress">
+            <summary>Relative progress bar value for Month3 scaled to the highest month.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.Month3Label">
+            <summary>Polish abbreviated month name for Month3.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.Month4Bottles">
+            <summary>Bottle count for 3 months ago.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.Month4Progress">
+            <summary>Relative progress bar value for Month4 scaled to the highest month.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.Month4Label">
+            <summary>Polish abbreviated month name for Month4.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.Month5Bottles">
+            <summary>Bottle count for 4 months ago.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.Month5Progress">
+            <summary>Relative progress bar value for Month5 scaled to the highest month.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.DataPage.Month5Label">
+            <summary>Polish abbreviated month name for Month5.</summary>
+        </member>
+        <member name="M:RecycleApp.Pages.DataPage.#ctor">
+            <summary>
+            Initializes the page and sets the binding context to itself
+            so XAML bindings resolve against this page's properties.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.DataPage.OnAppearing">
+            <summary>
+            Reloads all statistics every time the page becomes visible,
+            ensuring data reflects any scans made on other tabs.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.DataPage.LoadData">
+            <summary>
+            Loads and calculates all statistics from Preferences.
+            Uses bottle_log as the single source of truth for all monthly calculations.
+            Updates badge visibility and status labels based on TotalBottles thresholds.
+            </summary>
+        </member>
+        <member name="T:RecycleApp.Pages.DataPage.CouponData">
+            <summary>
+            Internal model used only for deserializing the saved_coupons JSON
+            to count the total number of coupons without loading the full Coupon class.
+            </summary>
+        </member>
+        <member name="T:RecycleApp.Pages.HelpPage">
+            <summary>
+            Onboarding help page explaining the kaucja (bottle deposit) system
+            to new users via a 4-step carousel.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.HelpPage.#ctor">
+            <summary>
+            Initializes the page, populates the carousel with the 4 help steps,
+            and subscribes to CurrentItemChanged to animate the header color
+            as the user swipes between steps.
+            </summary>
+            <remarks>
+            ItemsSource is set directly in code rather than via binding to avoid
+            a MAUI CarouselView rendering bug that causes blank slides on Android.
+            </remarks>
+        </member>
+        <member name="T:RecycleApp.Pages.HelpStep">
+            <summary>
+            Represents a single step in the HelpPage carousel.
+            Each step has its own color theme applied to the icon and header.
+            </summary>
+            <param name="stepNumber">Step indicator text displayed above the title, e.g. "Krok 1 z 4".</param>
+            <param name="title">Short title of the step.</param>
+            <param name="description">Full explanatory text shown below the title.</param>
+            <param name="icon">Emoji icon displayed in the colored icon box.</param>
+            <param name="iconBg">Hex color string for the icon background box.</param>
+            <param name="iconColor">Hex color string for the icon foreground (used for tinting).</param>
+            <param name="headerColor">Hex color string applied to the page header when this step is active.</param>
+        </member>
+        <member name="M:RecycleApp.Pages.HelpStep.#ctor(System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            Represents a single step in the HelpPage carousel.
+            Each step has its own color theme applied to the icon and header.
+            </summary>
+            <param name="stepNumber">Step indicator text displayed above the title, e.g. "Krok 1 z 4".</param>
+            <param name="title">Short title of the step.</param>
+            <param name="description">Full explanatory text shown below the title.</param>
+            <param name="icon">Emoji icon displayed in the colored icon box.</param>
+            <param name="iconBg">Hex color string for the icon background box.</param>
+            <param name="iconColor">Hex color string for the icon foreground (used for tinting).</param>
+            <param name="headerColor">Hex color string applied to the page header when this step is active.</param>
+        </member>
+        <member name="P:RecycleApp.Pages.HelpStep.StepNumber">
+            <summary>Step indicator text, e.g. "Krok 1 z 4".</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.HelpStep.Title">
+            <summary>Short title of the step.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.HelpStep.Description">
+            <summary>Full explanatory description shown below the title.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.HelpStep.Icon">
+            <summary>Emoji icon displayed in the colored icon box.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.HelpStep.IconBackgroundColor">
+            <summary>Background color of the icon container box.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.HelpStep.IconColor">
+            <summary>Foreground color used for icon tinting.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.HelpStep.HeaderColor">
+            <summary>
+            Header background color applied when this step is the current carousel item.
+            </summary>
+        </member>
+        <member name="T:RecycleApp.Pages.MapPage">
+            <summary>
+            Displays an interactive map showing nearby Butelkomat machine locations as pins.
+            Centers the map on the user's current GPS location on load.
+            </summary>
+        </member>
+        <member name="P:RecycleApp.Pages.MapPage.Pins">
+            <summary>
+            Collection of map pins representing Butelkomat locations.
+            Bound to the map's ItemsSource and cleared on disappear to prevent duplication.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.MapPage.#ctor">
+            <summary>
+            Initializes the page.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.MapPage.OnAppearing">
+            <summary>
+            Requests the user's current GPS location and centers the map on it with a 5km radius.
+            Then adds all known Butelkomat pins to the map.
+            </summary>
+            <remarks>
+            Uses GeolocationAccuracy.High with a 20 second timeout.
+            Pins are added here rather than in the constructor so the map
+            is fully initialized before ItemsSource is populated.
+            </remarks>
+        </member>
+        <member name="M:RecycleApp.Pages.MapPage.OnDisappearing">
+            <summary>
+            Clears all pins when leaving the page to prevent them
+            doubling up on the next OnAppearing call.
+            </summary>
+        </member>
+        <member name="T:RecycleApp.Pages.ScanPage">
+            <summary>
+            The primary page of the app. Uses the device camera to scan Code128 barcodes
+            from Butelkomat receipts and saves them as discount coupons.
+            </summary>
+        </member>
+        <member name="F:RecycleApp.Pages.ScanPage._isProcessing">
+            <summary>
+            Prevents duplicate processing when multiple barcode frames are detected in quick succession.
+            Reset to false after saving or cancelling.
+            </summary>
+        </member>
+        <member name="F:RecycleApp.Pages.ScanPage._scannedCode">
+            <summary>The raw barcode string value captured from the last successful scan.</summary>
+        </member>
+        <member name="F:RecycleApp.Pages.ScanPage._expiryDate">
+            <summary>
+            Expiry date for the coupon being confirmed.
+            Defaults to today + 30 days, editable by the user via DatePicker.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.ScanPage.#ctor">
+            <summary>
+            Initializes the page and configures the barcode reader to detect
+            Code128 barcodes only, with auto-rotation and enhanced detection enabled.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.ScanPage.OnAppearing">
+            <summary>
+            Enables the camera and starts the laser animation when the page becomes visible.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.ScanPage.OnDisappearing">
+            <summary>
+            Disables the camera, stops the laser animation, and resets the confirmation
+            panel if it was open when the user switched tabs.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.ScanPage.StartLaserAnimation">
+            <summary>
+            Animates the laser line continuously from top to bottom of the scanner frame.
+            Runs as a named animation so it can be cleanly aborted on disappear.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.ScanPage.ShowConfirmPanel">
+            <summary>
+            Makes the dim overlay and confirmation panel visible, then slides
+            the panel up from the bottom of the screen with a cubic ease-out animation.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.ScanPage.HideConfirmPanel">
+            <summary>
+            Slides the confirmation panel back down off screen, then hides
+            both the panel and the dim overlay.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.ScanPage.barcodeReaderView_BarcodesDetected(System.Object,ZXing.Net.Maui.BarcodeDetectionEventArgs)">
+            <summary>
+            Fired by the ZXing camera view when a barcode is detected.
+            Guards against duplicate triggers with _isProcessing, then pauses
+            detection and shows the confirmation panel pre-filled with scan data.
+            Must dispatch to the main thread as ZXing fires this on a background thread.
+            </summary>
+            <param name="sender">The CameraBarcodeReaderView that detected the barcode.</param>
+            <param name="e">Contains the list of detected barcode results.</param>
+        </member>
+        <member name="M:RecycleApp.Pages.ScanPage.OnCancelClicked(System.Object,System.EventArgs)">
+            <summary>
+            Hides the confirmation panel, clears input fields, and re-enables
+            the camera so the user can scan a different barcode.
+            </summary>
+        </member>
+        <member name="M:RecycleApp.Pages.ScanPage.OnSaveClicked(System.Object,System.EventArgs)">
+            <summary>
+            Validates inputs, saves the coupon to Preferences, updates the bottle log
+            and totals, then navigates to CuponPage.
+            Bottle count is derived from coupon value at a rate of 1 bottle per 0.50 PLN.
+            Shows inline alerts if store name or value are empty.
+            </summary>
+        </member>
+        <member name="T:RecycleApp.Pages.Coupon">
+            <summary>
+            Represents a saved discount coupon scanned from a Butelkomat receipt.
+            Shared across ScanPage, CuponPage, and DataPage via Preferences JSON.
+            </summary>
+        </member>
+        <member name="P:RecycleApp.Pages.Coupon.Code">
+            <summary>The raw Code128 barcode value from the Butelkomat receipt.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.Coupon.StoreName">
+            <summary>User-entered name of the store where the coupon can be redeemed.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.Coupon.Value">
+            <summary>User-entered coupon value in PLN as a string to preserve input formatting.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.Coupon.ExpiryDate">
+            <summary>Date after which the coupon is no longer valid.</summary>
+        </member>
+        <member name="T:RecycleApp.Pages.BottleEntry">
+            <summary>
+            Represents a single bottle return event used to build monthly statistics.
+            Stored as a JSON array under the bottle_log Preferences key.
+            </summary>
+        </member>
+        <member name="P:RecycleApp.Pages.BottleEntry.Count">
+            <summary>Number of bottles returned in this entry.</summary>
+        </member>
+        <member name="P:RecycleApp.Pages.BottleEntry.Date">
+            <summary>Timestamp of when the coupon was scanned and saved.</summary>
+        </member>
+        <member name="T:RecycleApp.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+    </members>
+</doc>

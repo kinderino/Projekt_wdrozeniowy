@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "wapGQWWJxEc=",
+  "dgSpecHash": "rFk3cB/TNrk=",
   "success": true,
-  "projectFilePath": "C:\\Users\\gug\\source\\repos\\RecycleApp\\RecycleApp\\RecycleApp.csproj",
+  "projectFilePath": "C:\\Users\\gug\\Desktop\\New folder (3)\\Projekt_wdrozeniowy\\RecycleApp\\RecycleApp.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\gug\\.nuget\\packages\\googlegson\\2.13.1.1\\googlegson.2.13.1.1.nupkg.sha512",
     "C:\\Users\\gug\\.nuget\\packages\\microsoft.extensions.configuration\\10.0.0\\microsoft.extensions.configuration.10.0.0.nupkg.sha512",
@@ -142,7 +142,11 @@
     "C:\\Users\\gug\\.nuget\\packages\\zxing.net\\0.16.11\\zxing.net.0.16.11.nupkg.sha512",
     "C:\\Users\\gug\\.nuget\\packages\\zxing.net.maui\\0.7.4\\zxing.net.maui.0.7.4.nupkg.sha512",
     "C:\\Users\\gug\\.nuget\\packages\\zxing.net.maui.controls\\0.7.4\\zxing.net.maui.controls.0.7.4.nupkg.sha512",
-    "C:\\Users\\gug\\.nuget\\packages\\microsoft.windows.sdk.net.ref\\10.0.19041.57\\microsoft.windows.sdk.net.ref.10.0.19041.57.nupkg.sha512"
+    "C:\\Users\\gug\\.nuget\\packages\\microsoft.netcore.app.crossgen2.win-x64\\10.0.3\\microsoft.netcore.app.crossgen2.win-x64.10.0.3.nupkg.sha512",
+    "C:\\Users\\gug\\.nuget\\packages\\microsoft.windows.sdk.net.ref\\10.0.19041.57\\microsoft.windows.sdk.net.ref.10.0.19041.57.nupkg.sha512",
+    "C:\\Users\\gug\\.nuget\\packages\\microsoft.aspnetcore.app.runtime.win-x64\\10.0.3\\microsoft.aspnetcore.app.runtime.win-x64.10.0.3.nupkg.sha512",
+    "C:\\Users\\gug\\.nuget\\packages\\microsoft.windowsdesktop.app.runtime.win-x64\\10.0.3\\microsoft.windowsdesktop.app.runtime.win-x64.10.0.3.nupkg.sha512",
+    "C:\\Users\\gug\\.nuget\\packages\\microsoft.netcore.app.runtime.win-x64\\10.0.3\\microsoft.netcore.app.runtime.win-x64.10.0.3.nupkg.sha512"
   ],
   "logs": []
 }

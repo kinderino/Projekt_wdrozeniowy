@@ -31,13 +31,6 @@
                     </Border>
                 </Grid>
 
-                <Button x:Name="DevResetButton"
-                        Text="[DEV] Reset Data"
-                        IsVisible="False"
-                        BackgroundColor="Red"
-                        TextColor="White"
-                        CornerRadius="10"
-                        Clicked="OnDevResetClicked"/>
             </VerticalStackLayout>
 
             <!-- Body -->

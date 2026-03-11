@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\gug\\source\\repos\\RecycleApp\\RecycleApp\\RecycleApp.csproj": {}
+    "C:\\Users\\gug\\Desktop\\New folder (3)\\Projekt_wdrozeniowy\\RecycleApp\\RecycleApp.csproj": {}
   },
   "projects": {
-    "C:\\Users\\gug\\source\\repos\\RecycleApp\\RecycleApp\\RecycleApp.csproj": {
+    "C:\\Users\\gug\\Desktop\\New folder (3)\\Projekt_wdrozeniowy\\RecycleApp\\RecycleApp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\gug\\source\\repos\\RecycleApp\\RecycleApp\\RecycleApp.csproj",
+        "projectUniqueName": "C:\\Users\\gug\\Desktop\\New folder (3)\\Projekt_wdrozeniowy\\RecycleApp\\RecycleApp.csproj",
         "projectName": "RecycleApp",
-        "projectPath": "C:\\Users\\gug\\source\\repos\\RecycleApp\\RecycleApp\\RecycleApp.csproj",
+        "projectPath": "C:\\Users\\gug\\Desktop\\New folder (3)\\Projekt_wdrozeniowy\\RecycleApp\\RecycleApp.csproj",
         "packagesPath": "C:\\Users\\gug\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\gug\\source\\repos\\RecycleApp\\RecycleApp\\obj\\",
+        "outputPath": "C:\\Users\\gug\\Desktop\\New folder (3)\\Projekt_wdrozeniowy\\RecycleApp\\obj\\",
         "projectStyle": "PackageReference",
         "crossTargeting": true,
         "fallbackFolders": [
@@ -1086,8 +1086,24 @@
           "warn": true,
           "downloadDependencies": [
             {
+              "name": "Microsoft.AspNetCore.App.Runtime.win-x64",
+              "version": "[10.0.3, 10.0.3]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Crossgen2.win-x64",
+              "version": "[10.0.3, 10.0.3]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Runtime.win-x64",
+              "version": "[10.0.3, 10.0.3]"
+            },
+            {
               "name": "Microsoft.Windows.SDK.NET.Ref",
               "version": "[10.0.19041.57, 10.0.19041.57]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Runtime.win-x64",
+              "version": "[10.0.3, 10.0.3]"
             }
           ],
           "frameworkReferences": {
@@ -1383,6 +1399,9 @@
           "#import": []
         },
         "iossimulator-x64": {
+          "#import": []
+        },
+        "maccatalyst-arm64": {
           "#import": []
         },
         "maccatalyst-x64": {

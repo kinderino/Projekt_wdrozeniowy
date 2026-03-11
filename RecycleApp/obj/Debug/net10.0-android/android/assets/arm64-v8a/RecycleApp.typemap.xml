@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="RecycleApp" mvid="3cddac29641b4cc388a102077657c9f9">
+<api type="debug" assembly-name="RecycleApp" mvid="22708b5db2cb42d9af7bfdf88f5f7a69">
   <java-to-managed>
     <entry java-name="crc647c502ad1adfdd7c5/MainActivity" managed-name="RecycleApp.MainActivity, RecycleApp" managed-type-token-id="33554443" />
     <entry java-name="crc647c502ad1adfdd7c5/MainApplication" managed-name="RecycleApp.MainApplication, RecycleApp" managed-type-token-id="33554444" />

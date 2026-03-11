@@ -1,0 +1,8 @@
+<api type="release" assembly-name="RecycleApp" mvid="be5533d7165b4057a13020b32af78546">
+  <module assembly-name="RecycleApp" mvid="be5533d7165b4057a13020b32af78546" mvid-bytes="1zNVvlsWV0ChMCCzKveFRg==">
+    <types-scratch>
+      <entry key="crc647c502ad1adfdd7c5/MainActivity" java-name="crc647c502ad1adfdd7c5/MainActivity" managed-type-name="RecycleApp.MainActivity" token="33554443" />
+      <entry key="crc647c502ad1adfdd7c5/MainApplication" java-name="crc647c502ad1adfdd7c5/MainApplication" managed-type-name="RecycleApp.MainApplication" token="33554444" />
+    </types-scratch>
+  </module>
+</api>
