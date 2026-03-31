@@ -9,14 +9,25 @@
         <Grid RowDefinitions="Auto, Auto, *, Auto, Auto">
 
             <!-- Header -->
-            <Border Grid.Row="0"
-                    x:Name="HeaderBackground"
-                    BackgroundColor="#00C853"
-                    Padding="25,40,25,20">
-                <VerticalStackLayout VerticalOptions="Center" Spacing="4">
-                    <Label Text="Jak to działa" FontSize="Large" FontAttributes="Bold" TextColor="White"/>
-                    <Label Text="Poznaj system kaucji za opakowania" FontSize="Small" TextColor="White" Opacity="0.8"/>
+            <Border x:Name="HeaderBackground"
+                Grid.Row="0"
+                BackgroundColor="#009966"
+                Padding="25,45,25,25"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 0,0,22,22">
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Jak to działa"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="White"/>
+
+                    <Label Text="Poznaj system kaucji za opakowania"
+                       FontSize="13"
+                       Opacity="0.9"
+                       TextColor="White"/>
                 </VerticalStackLayout>
+
             </Border>
 
             <!-- Dots -->
@@ -25,7 +36,7 @@
                            Margin="0,15,0,5"
                            HorizontalOptions="Center"
                            IndicatorColor="#CCCCCC"
-                           SelectedIndicatorColor="#00C853"
+                           SelectedIndicatorColor="{Binding HeaderColor}"
                            IndicatorSize="10"/>
 
             <!-- Carousel -->
@@ -37,17 +48,22 @@
                     <DataTemplate>
                         <VerticalStackLayout BackgroundColor="#F2F4F8" Padding="25" Spacing="15">
 
-                            <Border HorizontalOptions="Center"
-                                    WidthRequest="90" HeightRequest="90"
+                            <Border WidthRequest="90"
+                                    HeightRequest="90"
+                                    HorizontalOptions="Center"
+                                    BackgroundColor="{Binding IconBackgroundColor}"
                                     StrokeThickness="0"
-                                    StrokeShape="RoundRectangle 22"
-                                    BackgroundColor="{Binding IconBackgroundColor}">
-                                <Label Text="{Binding Icon}"
-                                       FontSize="42"
-                                       HorizontalOptions="Center"
-                                       VerticalOptions="Center"/>
-                            </Border>
+                                    StrokeShape="RoundRectangle 24">
 
+                                <!-- SVG -->
+                                <Image Source="{Binding Icon}"
+                                       WidthRequest="42"
+                                       HeightRequest="42"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"
+                                       Scale="2.2"/>
+
+                            </Border>
                             <Label Text="{Binding StepNumber}"
                                    HorizontalOptions="Center"
                                    TextColor="#888888"
@@ -72,16 +88,46 @@
             </CarouselView>
 
             <!-- Warto wiedzieć -->
-            <Border Grid.Row="3"
-                    Padding="15" Margin="15,10,15,0"
-                    BackgroundColor="White" StrokeShape="RoundRectangle 10"
+            <CarouselView Grid.Row="3"
+              ItemsSource="{Binding Source={x:Reference HelpCarousel}, Path=ItemsSource}"
+              Position="{Binding Source={x:Reference HelpCarousel}, Path=Position}"
+              HeightRequest="180">
+
+                <CarouselView.ItemTemplate>
+                    <DataTemplate>
+
+                        <Border Padding="15"
+                    Margin="15,10,15,0"
+                    BackgroundColor="White"
+                    StrokeShape="RoundRectangle 10"
                     StrokeThickness="0">
-                <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
-                    <Label Grid.Column="0" Text="✅" FontSize="Medium" VerticalOptions="Center"/>
-                    <Label Grid.Column="1" Text="Warto wiedzieć" FontAttributes="Bold"
-                           FontSize="Medium" VerticalOptions="Center"/>
-                </Grid>
-            </Border>
+
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+
+                                <Image Source="{Binding TipIcon}"
+                           WidthRequest="22"
+                           HeightRequest="22"
+                           VerticalOptions="Start"/>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="4">
+
+                                    <Label Text="Warto wiedzieć"
+                               FontAttributes="Bold"
+                               FontSize="Medium"/>
+
+                                    <Label Text="{Binding TipText}"
+                               FontSize="Small"
+                               TextColor="#555555"/>
+
+                                </VerticalStackLayout>
+
+                            </Grid>
+
+                        </Border>
+
+                    </DataTemplate>
+                </CarouselView.ItemTemplate>
+            </CarouselView>
 
             <!-- Wpływ na środowisko -->
             <Border Grid.Row="4"
@@ -89,7 +135,10 @@
                     BackgroundColor="#E8F5F2" StrokeShape="RoundRectangle 10"
                     StrokeThickness="0">
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="♻️ Wpływ na środowisko" FontAttributes="Bold" FontSize="Medium"/>
+                    <HorizontalStackLayout>
+                     <Image Source="recycle2.svg" Scale="1"/>
+                     <Label Text=" Wpływ na środowisko" FontSize="Medium" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
                     <Grid ColumnDefinitions="*, *, *" ColumnSpacing="10">
                         <Border Grid.Column="0" BackgroundColor="White" Padding="10"
                                 StrokeShape="RoundRectangle 10" StrokeThickness="0">

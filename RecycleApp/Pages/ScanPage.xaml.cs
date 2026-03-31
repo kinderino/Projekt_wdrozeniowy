@@ -26,6 +26,7 @@ public partial class ScanPage : ContentPage
     protected override void OnAppearing()
     {
         base.OnAppearing();
+        AddDebugCoupons();
         barcodeReaderView.IsDetecting = true;
         StartLaserAnimation();
     }
@@ -42,6 +43,40 @@ public partial class ScanPage : ContentPage
         LaserLine.TranslationY = 0;
         var animation = new Animation(v => LaserLine.TranslationY = v, 0, 250);
         animation.Commit(this, "ScannerAnimation", 16, 2000, repeat: () => true);
+    }
+    private void AddDebugCoupons()
+    {
+        string savedJson = Preferences.Default.Get("saved_coupons", "[]");
+        var couponList = JsonSerializer.Deserialize<List<Coupon>>(savedJson) ?? new List<Coupon>();
+
+        var debugCoupons = new List<Coupon>
+    {
+        new Coupon
+        {
+            Code = "TEST123456",
+            StoreName = "Biedronka",
+            Value = "5.00",
+            ExpiryDate = DateTime.Now.AddDays(10)
+        },
+        new Coupon
+        {
+            Code = "TEST654321",
+            StoreName = "Lidl",
+            Value = "10.00",
+            ExpiryDate = DateTime.Now.AddDays(1)
+        },
+        new Coupon
+        {
+            Code = "TEST999999",
+            StoreName = "Żabka",
+            Value = "3.50",
+            ExpiryDate = DateTime.Now.AddDays(-2)
+        }
+    };
+
+        couponList.AddRange(debugCoupons);
+
+        Preferences.Default.Set("saved_coupons", JsonSerializer.Serialize(couponList));
     }
 
     public void barcodeReaderView_BarcodesDetected(object sender, BarcodeDetectionEventArgs e)

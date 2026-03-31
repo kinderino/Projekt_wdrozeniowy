@@ -7,24 +7,24 @@
     xmlns:pages="clr-namespace:RecycleApp.Pages"
     Shell.FlyoutBehavior="Disabled"
     Shell.TabBarBackgroundColor="White"
-    Shell.TabBarForegroundColor="#00C853"
-    Shell.TabBarUnselectedColor="#9E9E9E"
-    Shell.TabBarTitleColor="#00C853"
+    Shell.TabBarForegroundColor="#009966"
+    Shell.TabBarUnselectedColor="#6A7282"
+    Shell.TabBarTitleColor="#009966"
     Title="RecycleApp">
     <TabBar>
-        <ShellContent Title="Mapa" Icon="map.png"
+        <ShellContent Title="Mapa" Icon="map.svg"
                       ContentTemplate="{DataTemplate pages:MapPage}"
                       Route="MapPage"/>
-        <ShellContent Title="Skanuj" Icon="scan.png"
+        <ShellContent Title="Skanuj" Icon="scan.svg"
                       ContentTemplate="{DataTemplate pages:ScanPage}"
                       Route="ScanPage"/>
-        <ShellContent Title="Kupony" Icon="coupon.png"
+        <ShellContent Title="Kupony" Icon="coupon.svg"
                       ContentTemplate="{DataTemplate pages:CuponPage}"
                       Route="CuponPage"/>
-        <ShellContent Title="Dane" Icon="leaf.png"
+        <ShellContent Title="Dane" Icon="leaf.svg"
                       ContentTemplate="{DataTemplate pages:DataPage}"
                       Route="DataPage"/>
-        <ShellContent Title="Pomoc" Icon="book.png"
+        <ShellContent Title="Pomoc" Icon="book.svg"
                       ContentTemplate="{DataTemplate pages:HelpPage}"
                       Route="HelpPage"/>
     </TabBar>

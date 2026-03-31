@@ -1,44 +1,99 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="RecycleApp.Pages.DataPage"
              Title="DataPage"
              Shell.NavBarIsVisible="false"
              BackgroundColor="#F2F4F8">
 
+
     <ScrollView>
         <VerticalStackLayout Spacing="0">
 
             <!-- Header -->
-            <VerticalStackLayout BackgroundColor="#00C853" Padding="25,40,25,20" Spacing="16">
-                <Label Text="Moje Dane" TextColor="White" FontSize="Large" FontAttributes="Bold"/>
-                <Label Text="Twój wkład w ochronę środowiska" TextColor="White" FontSize="Small" Opacity="0.9" Margin="0,-10,0,0"/>
+            <Border BackgroundColor="#009966"
+                    Padding="25,40,25,20"
+                       StrokeThickness="0">
 
-                <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
-                    <Border Grid.Column="0" BackgroundColor="#33FFFFFF" StrokeThickness="0"
-                            StrokeShape="RoundRectangle 14" Padding="14,12">
-                        <VerticalStackLayout Spacing="4">
-                            <Label Text="Oddane Butelki" TextColor="White" FontSize="Micro" Opacity="0.85"/>
-                            <Label Text="{Binding TotalBottles}" TextColor="White" FontSize="Large" FontAttributes="Bold"/>
-                        </VerticalStackLayout>
-                    </Border>
-                    <Border Grid.Column="1" BackgroundColor="#33FFFFFF" StrokeThickness="0"
-                            StrokeShape="RoundRectangle 14" Padding="14,12">
-                        <VerticalStackLayout Spacing="4">
-                            <Label Text="Zdobyte Kupony" TextColor="White" FontSize="Micro" Opacity="0.85"/>
-                            <Label Text="{Binding TotalCoupons}" TextColor="White" FontSize="Large" FontAttributes="Bold"/>
-                        </VerticalStackLayout>
-                    </Border>
-                </Grid>
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="0,0,25,25"/>
+                </Border.StrokeShape>
+                <Border.Shadow>
+                <Shadow Brush="Black"
+                            Opacity="0.2"
+                            Radius="10"
+                            Offset="0,4"/>
+                </Border.Shadow>
 
-                <Button x:Name="DevResetButton"
-                        Text="[DEV] Reset Data"
-                        IsVisible="False"
-                        BackgroundColor="Red"
-                        TextColor="White"
-                        CornerRadius="10"
-                        Clicked="OnDevResetClicked"/>
-            </VerticalStackLayout>
+                <VerticalStackLayout Spacing="16">
+
+                    <Label Text="Moje Dane"
+               TextColor="White"
+               FontSize="Large"
+               FontAttributes="Bold"/>
+
+                    <Label Text="Twój wkład w ochronę środowiska"
+               TextColor="White"
+               FontSize="Small"
+               Opacity="0.9"
+               Margin="0,-10,0,0"/>
+
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+
+                        <Border Grid.Column="0"
+                    BackgroundColor="#33FFFFFF"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="14,12">
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Oddane Butelki"
+                           TextColor="White"
+                           FontSize="Micro"
+                           Opacity="0.85"/>
+
+                                <Label Text="{Binding TotalBottles}"
+                           TextColor="White"
+                           FontSize="Large"
+                           FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                        <Border Grid.Column="1"
+                    BackgroundColor="#33FFFFFF"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="14,12">
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Zdobyte Kupony"
+                           TextColor="White"
+                           FontSize="Micro"
+                           Opacity="0.85"/>
+
+                                <Label Text="{Binding TotalCoupons}"
+                           TextColor="White"
+                           FontSize="Large"
+                           FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </Grid>
+
+                    <Button x:Name="DevResetButton"
+                Text="[DEV] Reset Data"
+                IsVisible="False"
+                BackgroundColor="Red"
+                TextColor="White"
+                CornerRadius="10"
+                Clicked="OnDevResetClicked"/>
+
+                </VerticalStackLayout>
+
+            </Border>
 
             <!-- Body -->
             <VerticalStackLayout Padding="20" Spacing="15" Margin="0,-20,0,20">
@@ -50,127 +105,284 @@
                         <Label Text="Średnio miesięcznie" TextColor="#333333" FontSize="Medium" VerticalOptions="Center"/>
                         <Label Grid.Column="1"
                                Text="{Binding MonthlyAverage, StringFormat='{0:F0} butelek'}"
-                               TextColor="#00C853" FontSize="Medium" FontAttributes="Bold" VerticalOptions="Center"/>
+                               TextColor="#009966" FontSize="Medium" FontAttributes="Bold" VerticalOptions="Center"/>
                     </Grid>
                 </Border>
 
-                <!-- Monthly Goal -->
-                <Border BackgroundColor="White" StrokeThickness="0"
-                        StrokeShape="RoundRectangle 14" Padding="20,15">
-                    <VerticalStackLayout Spacing="10">
-                        <Grid ColumnDefinitions="*, Auto">
-                            <VerticalStackLayout Spacing="2">
-                                <Label Text="Cel miesięczny" FontSize="Medium" TextColor="#333333" FontAttributes="Bold"/>
-                                <Label Text="Butelki oddane w tym miesiącu" FontSize="Micro" TextColor="#888888"/>
+                <Border BackgroundColor="White"
+        StrokeThickness="0"
+        StrokeShape="RoundRectangle 18"
+        Padding="20"
+        Shadow="{Shadow Brush=#00000022, Radius=8, Offset='0,2'}">
+
+                    <VerticalStackLayout Spacing="18">
+
+                        <!-- Title -->
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Aktywność miesięczna"
+                   FontSize="Medium"
+                   FontAttributes="Bold"
+                   TextColor="#333333"/>
+
+                            <Image Grid.Column="1"
+                   Source="trend.svg"
+                   WidthRequest="18"
+                   HeightRequest="18"
+                   VerticalOptions="Center"/>
+                        </Grid>
+
+                        <!-- Current month card -->
+                        <Border BackgroundColor="#E6F3EC"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 14"
+                Padding="15">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding CurrentMonthLabel}"
+                           FontSize="Small"
+                           TextColor="#0C6B48"/>
+
+                                    <Label Grid.Column="1"
+                           FontSize="Small"
+                           TextColor="#0C6B48">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding CurrentMonthBottles}" FontAttributes="Bold"/>
+                                                <Span Text=" / "/>
+                                                <Span Text="{Binding MonthlyGoal}"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </Grid>
+
+                                <ProgressBar Progress="{Binding MonthlyProgress}"
+                             ProgressColor="#12B47A"
+                             BackgroundColor="#C9D6D1"
+                             HeightRequest="10"/>
+
+                                <Label FontSize="Micro" TextColor="#0C6B48">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Jeszcze "/>
+                                            <Span Text="{Binding RemainingBottles}" FontAttributes="Bold"/>
+                                            <Span Text=" butelek do celu!"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
                             </VerticalStackLayout>
-                            <Label Grid.Column="1" VerticalOptions="Center" FontSize="Small">
-                                <Label.FormattedText>
-                                    <FormattedString>
-                                        <Span Text="{Binding CurrentMonthBottles}" TextColor="#00C853" FontAttributes="Bold"/>
-                                        <Span Text=" / " TextColor="#888888"/>
-                                        <Span Text="{Binding MonthlyGoal}" TextColor="#888888"/>
-                                    </FormattedString>
-                                </Label.FormattedText>
-                            </Label>
-                        </Grid>
 
-                        <ProgressBar Progress="{Binding MonthlyProgress}"
-                                     ProgressColor="#00C853"
-                                     BackgroundColor="#E8F5E9"
-                                     HeightRequest="10"/>
+                        </Border>
 
-                        <Label FontSize="Micro" TextColor="#888888">
-                            <Label.FormattedText>
-                                <FormattedString>
-                                    <Span Text="Jeszcze "/>
-                                    <Span Text="{Binding RemainingBottles}" TextColor="#333333" FontAttributes="Bold"/>
-                                    <Span Text=" butelek do celu!"/>
-                                </FormattedString>
-                            </Label.FormattedText>
-                        </Label>
+                        <!-- Last 5 months -->
+                        <VerticalStackLayout Spacing="12">
+
+                            <Label Text="Ostatnie 5 miesięcy"
+                   FontSize="Small"
+                   TextColor="#555555"
+                   Margin="0,5,0,0"/>
+
+                            <Grid ColumnDefinitions="40,*,50">
+                                <Label Text="{Binding Month1Label}" TextColor="#777" VerticalOptions="Center"/>
+                                <ProgressBar Grid.Column="1"
+                             Progress="{Binding Month1Progress}"
+                             ProgressColor="#12B47A"
+                             BackgroundColor="#E5E5E5"
+                             HeightRequest="18"/>
+                                <Label Grid.Column="2"
+                       Text="{Binding Month1Bottles}"
+                       FontAttributes="Bold"
+                       HorizontalOptions="End"
+                       VerticalOptions="Center"/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="40,*,50">
+                                <Label Text="{Binding Month2Label}" TextColor="#777" VerticalOptions="Center"/>
+                                <ProgressBar Grid.Column="1"
+                             Progress="{Binding Month2Progress}"
+                             ProgressColor="#12B47A"
+                             BackgroundColor="#E5E5E5"
+                             HeightRequest="18"/>
+                                <Label Grid.Column="2"
+                       Text="{Binding Month2Bottles}"
+                       FontAttributes="Bold"
+                       HorizontalOptions="End"
+                       VerticalOptions="Center"/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="40,*,50">
+                                <Label Text="{Binding Month3Label}" TextColor="#777" VerticalOptions="Center"/>
+                                <ProgressBar Grid.Column="1"
+                             Progress="{Binding Month3Progress}"
+                             ProgressColor="#12B47A"
+                             BackgroundColor="#E5E5E5"
+                             HeightRequest="18"/>
+                                <Label Grid.Column="2"
+                       Text="{Binding Month3Bottles}"
+                       FontAttributes="Bold"
+                       HorizontalOptions="End"
+                       VerticalOptions="Center"/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="40,*,50">
+                                <Label Text="{Binding Month4Label}" TextColor="#777" VerticalOptions="Center"/>
+                                <ProgressBar Grid.Column="1"
+                             Progress="{Binding Month4Progress}"
+                             ProgressColor="#12B47A"
+                             BackgroundColor="#E5E5E5"
+                             HeightRequest="18"/>
+                                <Label Grid.Column="2"
+                       Text="{Binding Month4Bottles}"
+                       FontAttributes="Bold"
+                       HorizontalOptions="End"
+                       VerticalOptions="Center"/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="40,*,50">
+                                <Label Text="{Binding Month5Label}" TextColor="#777" VerticalOptions="Center"/>
+                                <ProgressBar Grid.Column="1"
+                             Progress="{Binding Month5Progress}"
+                             ProgressColor="#12B47A"
+                             BackgroundColor="#E5E5E5"
+                             HeightRequest="18"/>
+                                <Label Grid.Column="2"
+                       Text="{Binding Month5Bottles}"
+                       FontAttributes="Bold"
+                       HorizontalOptions="End"
+                       VerticalOptions="Center"/>
+                            </Grid>
+
+                        </VerticalStackLayout>
+
                     </VerticalStackLayout>
-                </Border>
 
-                <!-- Last 5 Months -->
-                <Label Text="Ostatnie 5 miesięcy" FontSize="Large" FontAttributes="Bold" TextColor="#333333"/>
-
-                <Border BackgroundColor="White" StrokeThickness="0"
-                        StrokeShape="RoundRectangle 14" Padding="20,15">
-                    <VerticalStackLayout Spacing="12">
-                        <Grid ColumnDefinitions="35, *, 35" ColumnSpacing="8">
-                            <Label Text="{Binding Month1Label}" TextColor="#757575" FontSize="Small" VerticalOptions="Center"/>
-                            <ProgressBar Grid.Column="1" Progress="{Binding Month1Progress}" ProgressColor="#00C853" BackgroundColor="#E8F5E9"/>
-                            <Label Grid.Column="2" Text="{Binding Month1Bottles}" FontAttributes="Bold" FontSize="Small" HorizontalOptions="End" VerticalOptions="Center"/>
-                        </Grid>
-                        <Grid ColumnDefinitions="35, *, 35" ColumnSpacing="8">
-                            <Label Text="{Binding Month2Label}" TextColor="#757575" FontSize="Small" VerticalOptions="Center"/>
-                            <ProgressBar Grid.Column="1" Progress="{Binding Month2Progress}" ProgressColor="#00C853" BackgroundColor="#E8F5E9"/>
-                            <Label Grid.Column="2" Text="{Binding Month2Bottles}" FontAttributes="Bold" FontSize="Small" HorizontalOptions="End" VerticalOptions="Center"/>
-                        </Grid>
-                        <Grid ColumnDefinitions="35, *, 35" ColumnSpacing="8">
-                            <Label Text="{Binding Month3Label}" TextColor="#757575" FontSize="Small" VerticalOptions="Center"/>
-                            <ProgressBar Grid.Column="1" Progress="{Binding Month3Progress}" ProgressColor="#00C853" BackgroundColor="#E8F5E9"/>
-                            <Label Grid.Column="2" Text="{Binding Month3Bottles}" FontAttributes="Bold" FontSize="Small" HorizontalOptions="End" VerticalOptions="Center"/>
-                        </Grid>
-                        <Grid ColumnDefinitions="35, *, 35" ColumnSpacing="8">
-                            <Label Text="{Binding Month4Label}" TextColor="#757575" FontSize="Small" VerticalOptions="Center"/>
-                            <ProgressBar Grid.Column="1" Progress="{Binding Month4Progress}" ProgressColor="#00C853" BackgroundColor="#E8F5E9"/>
-                            <Label Grid.Column="2" Text="{Binding Month4Bottles}" FontAttributes="Bold" FontSize="Small" HorizontalOptions="End" VerticalOptions="Center"/>
-                        </Grid>
-                        <Grid ColumnDefinitions="35, *, 35" ColumnSpacing="8">
-                            <Label Text="{Binding Month5Label}" TextColor="#757575" FontSize="Small" VerticalOptions="Center"/>
-                            <ProgressBar Grid.Column="1" Progress="{Binding Month5Progress}" ProgressColor="#00C853" BackgroundColor="#E8F5E9"/>
-                            <Label Grid.Column="2" Text="{Binding Month5Bottles}" FontAttributes="Bold" FontSize="Small" HorizontalOptions="End" VerticalOptions="Center"/>
-                        </Grid>
-                    </VerticalStackLayout>
                 </Border>
 
                 <!-- Environmental Impact -->
-                <Label Text="Wpływ na środowisko" FontSize="Large" FontAttributes="Bold" TextColor="#333333"/>
+                <Label Text="Wpływ na środowisko"
+       FontSize="Large"
+       FontAttributes="Bold"
+       TextColor="#333333"/>
 
-                <Border BackgroundColor="White" StrokeThickness="0"
-                        StrokeShape="RoundRectangle 14" Padding="20,15">
-                    <VerticalStackLayout Spacing="15">
+                <VerticalStackLayout Spacing="15">
 
-                        <Grid ColumnDefinitions="Auto, *, Auto">
-                            <Label Text="🌿" FontSize="28" VerticalOptions="Center"/>
-                            <VerticalStackLayout Grid.Column="1" Margin="15,0,0,0" Spacing="2" VerticalOptions="Center">
-                                <Label Text="Zaoszczędzony CO2" FontSize="Small" TextColor="#333333"/>
-                                <Label Text="Na podstawie oddanych butelek" FontSize="Micro" TextColor="#888888"/>
+                    <!-- CO2 -->
+                    <Border BackgroundColor="#CFE9DD"
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 18"
+            Padding="18,14">
+                        <Grid ColumnDefinitions="60, *" ColumnSpacing="12">
+
+                            <Border BackgroundColor="#00BC7D"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 14"
+                    WidthRequest="48"
+                    HeightRequest="48"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center">
+
+                                <Image Source="wind.svg"
+                       WidthRequest="24"
+                       HeightRequest="24"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center"
+                       Scale="2"/>
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="Zaoszczędzone CO₂"
+                       TextColor="#007A55"
+                       FontSize="Small"/>
+                                <Label Text="{Binding CO2Saved, StringFormat='{0:F1} kg'}"
+                       TextColor="#007A55"
+                       FontSize="Large"
+                       FontAttributes="Bold"/>
                             </VerticalStackLayout>
-                            <Label Grid.Column="2" Text="{Binding CO2Saved, StringFormat='{0:F1} kg'}"
-                                   TextColor="#00C853" FontSize="Medium" FontAttributes="Bold" VerticalOptions="Center"/>
+
                         </Grid>
+                    </Border>
 
-                        <BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+                    <!-- Water -->
+                    <Border BackgroundColor="#D7E3F4"
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 18"
+            Padding="18,14">
+                        <Grid ColumnDefinitions="60, *" ColumnSpacing="12">
 
-                        <Grid ColumnDefinitions="Auto, *, Auto">
-                            <Label Text="💧" FontSize="28" VerticalOptions="Center"/>
-                            <VerticalStackLayout Grid.Column="1" Margin="15,0,0,0" Spacing="2" VerticalOptions="Center">
-                                <Label Text="Zaoszczędzona woda" FontSize="Small" TextColor="#333333"/>
-                                <Label Text="Na podstawie oddanych butelek" FontSize="Micro" TextColor="#888888"/>
+                            <Border BackgroundColor="#1447E6"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 14"
+                    WidthRequest="48"
+                    HeightRequest="48"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center">
+
+                                <Image Source="water.svg"
+                       WidthRequest="24"
+                       HeightRequest="24"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center"
+                       Scale="2"/>
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="Zaoszczędzona woda"
+                       TextColor="#1447E6"
+                       FontSize="Small"/>
+                                <Label Text="{Binding WaterSaved, StringFormat='{0} L'}"
+                       TextColor="#1447E6"
+                       FontSize="Large"
+                       FontAttributes="Bold"/>
                             </VerticalStackLayout>
-                            <Label Grid.Column="2" Text="{Binding WaterSaved, StringFormat='{0} L'}"
-                                   TextColor="#00C853" FontSize="Medium" FontAttributes="Bold" VerticalOptions="Center"/>
+
                         </Grid>
+                    </Border>
 
-                        <BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+                    <!-- Plastic -->
+                    <Border BackgroundColor="#E7DCF3"
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 18"
+            Padding="18,14">
+                        <Grid ColumnDefinitions="60, *" ColumnSpacing="12">
 
-                        <Grid ColumnDefinitions="Auto, *, Auto">
-                            <Label Text="🧴" FontSize="28" VerticalOptions="Center"/>
-                            <VerticalStackLayout Grid.Column="1" Margin="15,0,0,0" Spacing="2" VerticalOptions="Center">
-                                <Label Text="Zaoszczędzony plastik" FontSize="Small" TextColor="#333333"/>
-                                <Label Text="Na podstawie oddanych butelek" FontSize="Micro" TextColor="#888888"/>
+                            <Border BackgroundColor="#8200DB"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 14"
+                    WidthRequest="48"
+                    HeightRequest="48"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center">
+
+                                <Image Source="recycle.svg"
+                       WidthRequest="24"
+                       HeightRequest="24"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center"
+                       Scale="2"/>
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="Ocalony plastik"
+                       TextColor="#8200DB"
+                       FontSize="Small"/>
+                                <Label Text="{Binding PlasticSaved, StringFormat='{0:F1} kg'}"
+                       TextColor="#8200DB"
+                       FontSize="Large"
+                       FontAttributes="Bold"/>
                             </VerticalStackLayout>
-                            <Label Grid.Column="2" Text="{Binding PlasticSaved, StringFormat='{0:F2} kg'}"
-                                   TextColor="#00C853" FontSize="Medium" FontAttributes="Bold" VerticalOptions="Center"/>
-                        </Grid>
 
-                    </VerticalStackLayout>
-                </Border>
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
 
                 <!-- Badges -->
-                <Label Text="🏅 Odznaki" FontSize="Large" FontAttributes="Bold" TextColor="#333333"/>
+                <HorizontalStackLayout>
+                    <Image Source="badges.svg" Scale="1.2"/>
+                <Label Text=" Odznaki" FontSize="Large" FontAttributes="Bold" TextColor="#333333"/>
+                </HorizontalStackLayout>
+
 
                 <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*,*" RowSpacing="15" ColumnSpacing="15">
 
@@ -241,10 +453,11 @@
                 </Grid>
 
                 <!-- Motivation card -->
-                <Border BackgroundColor="#00C853" StrokeShape="RoundRectangle 14" StrokeThickness="0" Padding="20" Margin="0,10,0,0">
+                <Border BackgroundColor="#009966" StrokeShape="RoundRectangle 14" StrokeThickness="0" Padding="20" Margin="0,10,0,0">
                     <VerticalStackLayout Spacing="10">
                         <HorizontalStackLayout Spacing="15">
-                            <Label Text="🍃" FontSize="24" TextColor="White"/>
+                            <Image Source="leaf2.svg" Scale="1.2">
+                            </Image>
                             <Label Text="Świetna robota! 🎉" TextColor="White" FontSize="Large" FontAttributes="Bold" VerticalOptions="Center"/>
                         </HorizontalStackLayout>
                         <Label Text="Jesteś wzorem dla innych!" TextColor="White" FontSize="Small" FontAttributes="Bold"/>

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
+
+
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:maps="clr-namespace:Microsoft.Maui.Controls.Maps;assembly=Microsoft.Maui.Controls.Maps"
@@ -6,25 +8,76 @@
              Title="Map"
              Shell.NavBarIsVisible="false">
 
-    <!-- 
-     <Grid>
+    <Grid>
+        <!-- Map -->
+        <maps:Map x:Name="map"
+                  IsShowingUser="true">
 
-           <WebView Source="https://www.google.com/maps/d/u/0/embed?mid=1bLmAXMJcH5Cj7pdiVG4f5bIuemgcGq0&amp;ehbc=2E312F&amp;noprof=1&amp;ll=53.141665810574175%2C19.64174168912937&amp;z=8" 
-                 HorizontalOptions="Fill" 
-                 VerticalOptions="Fill" />
+            <maps:Map.ItemTemplate>
+                <DataTemplate x:DataType="maps:Pin">
+                    <maps:Pin Location="{Binding Location}"
+                              Address="{Binding Address}"
+                              Label="{Binding Label}"
+                              Type="{Binding Type}"/>
+                </DataTemplate>
+            </maps:Map.ItemTemplate>
 
-    </Grid>  -->
-    <!--   Stolen map from butelkomaty.pl (very bad only show map no other function -->
+        </maps:Map>
+        <!-- Header -->
+        <Border Margin="0"
+               Padding="20,40,20,20"
+               BackgroundColor="#009966"
+               VerticalOptions="Start"
+               HorizontalOptions="Fill">
+            
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,20,20"/>
+            </Border.StrokeShape>
+            
+            <Border.Shadow>
+                <Shadow Brush="Black"
+            Opacity="0.2"
+            Radius="10"
+            Offset="0,4"/>
+            </Border.Shadow>
 
-    <maps:Map x:Name="map" IsShowingUser="true">
-        <maps:Map.ItemTemplate >
-            <DataTemplate x:DataType="maps:Pin">
-                <maps:Pin Location="{Binding Location}"
-                          Address="{Binding Address}"
-                          Label="{Binding Label}"
-                          Type="{Binding Type}"/>
-            </DataTemplate>
-        </maps:Map.ItemTemplate> 
-             
-    </maps:Map>  
+            <VerticalStackLayout>
+                <Label Text="Butelkomat"
+                       FontSize="22"
+                       TextColor="White"
+                       FontAttributes="Bold"/>
+
+                <Label Text="Znajdź najbliższy automat zwrotny"
+                       FontSize="14"
+                       TextColor="White"
+                       Opacity="0.9"/>
+            </VerticalStackLayout>
+
+        </Border>
+
+        <!-- Button -->
+        <Frame WidthRequest="60"
+               HeightRequest="60"
+               CornerRadius="30"
+               BackgroundColor="White"
+               HasShadow="True"
+               HorizontalOptions="End"
+               VerticalOptions="End"
+               Margin="0,0,20,30">
+            
+    <Frame.GestureRecognizers>
+        <TapGestureRecognizer Tapped="OnLocationClicked"/>
+    </Frame.GestureRecognizers>
+
+
+            <Image Source="location.svg"
+                   WidthRequest="24"
+                   HeightRequest="24"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+
+        </Frame>
+
+    </Grid>
+
 </ContentPage>

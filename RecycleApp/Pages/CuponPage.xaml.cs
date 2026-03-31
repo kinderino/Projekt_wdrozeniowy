@@ -112,17 +112,6 @@ public partial class CuponPage : ContentPage
             },
             Padding = 20
         };
-
-        layout.Add(new Label
-        {
-            Text = coupon.StoreName.ToUpper(),
-            FontSize = 24,
-            FontAttributes = FontAttributes.Bold,
-            HorizontalOptions = LayoutOptions.Center,
-            TextColor = Colors.Black,
-            Margin = new Thickness(0, 40, 0, 0)
-        }, row: 0);
-
         var barcodeContainer = new VerticalStackLayout
         {
             VerticalOptions = LayoutOptions.Center,
@@ -155,7 +144,7 @@ public partial class CuponPage : ContentPage
         var closeBtn = new Button
         {
             Text = "ZAMKNIJ",
-            BackgroundColor = Color.FromArgb("#00C853"),
+            BackgroundColor = Color.FromArgb("#009966"),
             TextColor = Colors.White,
             FontAttributes = FontAttributes.Bold,
             CornerRadius = 10,
@@ -200,7 +189,7 @@ public partial class CuponPage : ContentPage
         NearExpiryList.IsVisible = false;
         ExpiredList.IsVisible = false;
 
-        BtnActive.BackgroundColor = Color.FromArgb("#00C853");
+        BtnActive.BackgroundColor = Color.FromArgb("#009966");
         BtnActive.TextColor = Colors.White;
         BtnNearExpiry.BackgroundColor = Color.FromArgb("#E0E0E0");
         BtnNearExpiry.TextColor = Color.FromArgb("#555555");
