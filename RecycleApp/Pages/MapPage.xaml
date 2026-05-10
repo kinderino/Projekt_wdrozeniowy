@@ -29,11 +29,11 @@
                BackgroundColor="#009966"
                VerticalOptions="Start"
                HorizontalOptions="Fill">
-            
+
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="0,0,20,20"/>
             </Border.StrokeShape>
-            
+
             <Border.Shadow>
                 <Shadow Brush="Black"
             Opacity="0.2"
@@ -64,10 +64,10 @@
                HorizontalOptions="End"
                VerticalOptions="End"
                Margin="0,0,20,30">
-            
-    <Frame.GestureRecognizers>
-        <TapGestureRecognizer Tapped="OnLocationClicked"/>
-    </Frame.GestureRecognizers>
+
+            <Frame.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnLocationClicked"/>
+            </Frame.GestureRecognizers>
 
 
             <Image Source="location.svg"

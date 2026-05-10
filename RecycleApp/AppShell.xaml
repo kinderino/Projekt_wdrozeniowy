@@ -15,7 +15,7 @@
         <ShellContent Title="Mapa" Icon="map.svg"
                       ContentTemplate="{DataTemplate pages:MapPage}"
                       Route="MapPage"/>
-        <ShellContent Title="Skanuj" Icon="scan.svg"
+        <ShellContent x:Name="ScanTab" Title="Skanuj" Icon="scan.svg"
                       ContentTemplate="{DataTemplate pages:ScanPage}"
                       Route="ScanPage"/>
         <ShellContent Title="Kupony" Icon="coupon.svg"

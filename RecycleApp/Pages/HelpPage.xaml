@@ -136,8 +136,8 @@
                     StrokeThickness="0">
                 <VerticalStackLayout Spacing="10">
                     <HorizontalStackLayout>
-                     <Image Source="recycle2.svg" Scale="1"/>
-                     <Label Text=" Wpływ na środowisko" FontSize="Medium" VerticalOptions="Center"/>
+                        <Image Source="recycle2.svg" Scale="1"/>
+                        <Label Text=" Wpływ na środowisko" FontSize="Medium" VerticalOptions="Center"/>
                     </HorizontalStackLayout>
                     <Grid ColumnDefinitions="*, *, *" ColumnSpacing="10">
                         <Border Grid.Column="0" BackgroundColor="White" Padding="10"

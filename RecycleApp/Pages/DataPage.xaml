@@ -20,7 +20,7 @@
                     <RoundRectangle CornerRadius="0,0,25,25"/>
                 </Border.StrokeShape>
                 <Border.Shadow>
-                <Shadow Brush="Black"
+                    <Shadow Brush="Black"
                             Opacity="0.2"
                             Radius="10"
                             Offset="0,4"/>
@@ -380,7 +380,7 @@
                 <!-- Badges -->
                 <HorizontalStackLayout>
                     <Image Source="badges.svg" Scale="1.2"/>
-                <Label Text=" Odznaki" FontSize="Large" FontAttributes="Bold" TextColor="#333333"/>
+                    <Label Text=" Odznaki" FontSize="Large" FontAttributes="Bold" TextColor="#333333"/>
                 </HorizontalStackLayout>
 
 

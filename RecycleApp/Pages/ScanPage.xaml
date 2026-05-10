@@ -4,7 +4,9 @@
              x:Class="RecycleApp.Pages.ScanPage"
              Shell.NavBarIsVisible="false"
              BackgroundColor="#F5F6F8"
+             xmlns:sys="clr-namespace:System;assembly=netstandard"
              xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls">
+
     <Grid RowDefinitions="Auto, *, Auto">
 
         <!-- Header -->
@@ -36,38 +38,23 @@
                        TextColor="White"
                        Opacity="0.9"/>
             </VerticalStackLayout>
-
         </Border>
         <!-- Camera Area -->
-        <Border Grid.Row="1"
-        WidthRequest="380"
-        HeightRequest="380"
-        HorizontalOptions="Center"
-        VerticalOptions="Center"
-        StrokeThickness="0"
-        BackgroundColor="Black">
+        <Grid Grid.Row="1" BackgroundColor="Black" WidthRequest="350">
+            <zxing:CameraBarcodeReaderView
+                x:Name="barcodeReaderView"
+                IsDetecting="True"
+                IsTorchOn="False"
+                BarcodesDetected="barcodeReaderView_BarcodesDetected"/>
 
-            <Border.StrokeShape>
-                <RoundRectangle CornerRadius="25"/>
-            </Border.StrokeShape>
-
-            <Grid>
-
-                <!-- Camera -->
-                <zxing:CameraBarcodeReaderView
-            x:Name="barcodeReaderView"
-            IsDetecting="True"
-            IsTorchOn="False"
-            BarcodesDetected="barcodeReaderView_BarcodesDetected"/>
-
-                <!-- Scanner frame overlay -->
-                <Grid x:Name="ScannerFrame"
+            <!-- Scanner frame overlay -->
+            <Grid x:Name="ScannerFrame"
               WidthRequest="280"
               HeightRequest="280"
               VerticalOptions="Center"
               HorizontalOptions="Center">
 
-                    <BoxView x:Name="LaserLine"
+                <BoxView x:Name="LaserLine"
                      HeightRequest="2"
                      BackgroundColor="#009966"
                      VerticalOptions="Start"
@@ -75,16 +62,14 @@
                      Opacity="0.8"
                      Shadow="{Shadow Brush=#00C853, Offset='0,0', Radius=10}"/>
 
-                    <Path Data="M 0,40 L 0,0 L 40,0" Stroke="#009966" StrokeThickness="4" HorizontalOptions="Start" VerticalOptions="Start"/>
-                    <Path Data="M 0,0 L 40,0 L 40,40" Stroke="#009966" StrokeThickness="4" HorizontalOptions="End" VerticalOptions="Start"/>
-                    <Path Data="M 0,0 L 0,40 L 40,40" Stroke="#009966" StrokeThickness="4" HorizontalOptions="Start" VerticalOptions="End"/>
-                    <Path Data="M 0,40 L 40,40 L 40,0" Stroke="#009966" StrokeThickness="4" HorizontalOptions="End" VerticalOptions="End"/>
-
-                </Grid>
+                <Path Data="M 0,40 L 0,0 L 40,0" Stroke="#009966" StrokeThickness="4" HorizontalOptions="Start" VerticalOptions="Start"/>
+                <Path Data="M 0,0 L 40,0 L 40,40" Stroke="#009966" StrokeThickness="4" HorizontalOptions="End" VerticalOptions="Start"/>
+                <Path Data="M 0,0 L 0,40 L 40,40" Stroke="#009966" StrokeThickness="4" HorizontalOptions="Start" VerticalOptions="End"/>
+                <Path Data="M 0,40 L 40,40 L 40,0" Stroke="#009966" StrokeThickness="4" HorizontalOptions="End" VerticalOptions="End"/>
 
             </Grid>
 
-        </Border>
+        </Grid>
 
         <!-- Bottom Card -->
         <Border Grid.Row="2"
@@ -148,6 +133,83 @@
 
             </VerticalStackLayout>
 
+        </Border>
+
+        <!-- Dim overlay -->
+        <BoxView x:Name="DimOverlay"
+                 Grid.RowSpan="3"
+                 BackgroundColor="#88000000"
+                 IsVisible="False"/>
+
+        <!-- Confirmation Panel -->
+        <Border x:Name="ConfirmPanel"
+                Grid.RowSpan="3"
+                BackgroundColor="White"
+                StrokeShape="RoundRectangle 25,25,0,0"
+                StrokeThickness="0"
+                VerticalOptions="End"
+                IsVisible="False"
+                Padding="25,20">
+            <VerticalStackLayout Spacing="15">
+
+                <Label Text="Nowy Kupon" FontSize="Large" FontAttributes="Bold"
+                       TextColor="#1A1A2E" HorizontalOptions="Center"/>
+
+                <BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+                <!-- Store -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Sklep" FontSize="Small" TextColor="#888888"/>
+                    <Border BackgroundColor="#F5F6F8" StrokeThickness="0"
+                            StrokeShape="RoundRectangle 10" Padding="15,12">
+                        <Entry x:Name="StoreEntry" Placeholder="Nazwa sklepu"
+                               FontSize="Medium" TextColor="#1A1A2E"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Value -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Wartość (PLN)" FontSize="Small" TextColor="#888888"/>
+                    <Border BackgroundColor="#F5F6F8" StrokeThickness="0"
+                            StrokeShape="RoundRectangle 10" Padding="15,12">
+                        <Entry x:Name="ValueEntry" Placeholder="0.00"
+                               Keyboard="Numeric" FontSize="Medium" TextColor="#1A1A2E"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Code (read only) -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Kod" FontSize="Small" TextColor="#888888"/>
+                    <Border BackgroundColor="#F0F0F0" StrokeThickness="0"
+                            StrokeShape="RoundRectangle 10" Padding="15,12">
+                        <Label x:Name="CodeLabel" FontSize="Small" TextColor="#555555"/>
+                    </Border>
+                </VerticalStackLayout>
+                <!-- Expiry -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Wygasa" FontSize="Small" TextColor="#888888"/>
+                    <Border BackgroundColor="#F5F6F8" StrokeThickness="0"
+            StrokeShape="RoundRectangle 10" Padding="15,12">
+                        <DatePicker x:Name="ExpiryPicker"
+                    Format="yyyy-MM-dd"
+                    MinimumDate="{x:Static sys:DateTime.Today}"
+                    TextColor="#1A1A2E"
+                    FontSize="Small"/>
+                    </Border>
+                </VerticalStackLayout>
+                <!-- Buttons -->
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="10" Margin="0,10,0,0">
+                    <Button Grid.Column="0" Text="Anuluj"
+                            BackgroundColor="#F0F0F0" TextColor="#555555"
+                            CornerRadius="12" HeightRequest="50"
+                            Clicked="OnCancelClicked"/>
+                    <Button Grid.Column="1" Text="Zapisz"
+                            BackgroundColor="#00C853" TextColor="White"
+                            CornerRadius="12" HeightRequest="50"
+                            Clicked="OnSaveClicked"/>
+                </Grid>
+
+            </VerticalStackLayout>
         </Border>
 
     </Grid>
